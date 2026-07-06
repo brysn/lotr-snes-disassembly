@@ -1,4 +1,6 @@
 ignore/
 src/bank_*.asm
+src/defines.asm
 src/labels.asm
 src/main.asm
+*.dizprefs
