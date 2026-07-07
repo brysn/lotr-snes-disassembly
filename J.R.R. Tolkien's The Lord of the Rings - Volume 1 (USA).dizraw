@@ -1732,13 +1732,13 @@
         <sys:Item Key="8445701" Value="Reached when collided with bottom boundary" />
         <sys:Item Key="8445702" Value="Reached when collided with bottom boundary" />
         <sys:Item Key="8445703" Value="Reached when collided with bottom boundary" />
-        <sys:Item Key="8445704" Value="Reached when moved left" />
+        <sys:Item Key="8445704" Value="Check if actor can step left; carry set on return = blocked. Runs the left-edge collision checks (map tiles, then actors). Reached when moved left" />
         <sys:Item Key="8445723" Value="Reached when moved left" />
-        <sys:Item Key="8445724" Value="Reached upon moving the camera horizontally" />
+        <sys:Item Key="8445724" Value="Check if actor can step right; carry set on return = blocked. Right-edge collision checks (map tiles, then actors). Reached upon moving the camera horizontally" />
         <sys:Item Key="8445743" Value="Reached upon moving the camera horizontally" />
-        <sys:Item Key="8445744" Value="Reached when moved up" />
+        <sys:Item Key="8445744" Value="Check if actor can step up; carry set on return = blocked. Top-edge collision checks (map tiles, then actors). Reached when moved up" />
         <sys:Item Key="8445763" Value="Reached when moved up" />
-        <sys:Item Key="8445764" Value="Reached when moved down" />
+        <sys:Item Key="8445764" Value="Check if actor can step down; carry set on return = blocked. Bottom-edge collision checks (map tiles, then actors). Reached when moved down" />
         <sys:Item Key="8445783" Value="Reached when moved down" />
         <sys:Item Key="8445804" Value="Reached upon starting game for the first time" />
         <sys:Item Key="8445813" Value="Reached upon moving the camera horizontally" />
@@ -3473,6 +3473,18 @@
         </sys:Item>
         <sys:Item Key="8445168">
           <Value exs:type="ns1:Label" Name="Find_Overlapping_Actor" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8445704">
+          <Value exs:type="ns1:Label" Name="Check_Move_Left" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8445724">
+          <Value exs:type="ns1:Label" Name="Check_Move_Right" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8445744">
+          <Value exs:type="ns1:Label" Name="Check_Move_Up" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8445764">
+          <Value exs:type="ns1:Label" Name="Check_Move_Down" Comment="" />
         </sys:Item>
         <sys:Item Key="8448686">
           <Value exs:type="ns1:Label" Name="Use_Horn_of_Boromir" Comment="" />
