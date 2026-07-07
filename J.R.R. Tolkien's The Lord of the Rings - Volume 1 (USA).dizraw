@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ProjectXmlSerializer-Root xmlns:exs="https://extendedxmlserializer.github.io/v2" xmlns:ns1="clr-namespace:Diz.Core.model;assembly=Diz.Core" xmlns:ns2="clr-namespace:Diz.Core.model.snes;assembly=Diz.Core" xmlns:sys="https://extendedxmlserializer.github.io/system" xmlns:ns3="clr-namespace:System.Collections.Generic;assembly=System.Collections" xmlns:ns4="clr-namespace:Diz.Core.export;assembly=Diz.Core" SaveVersion="102" Watermark="DiztinGUIsh" Extra1="" Extra2="" xmlns="clr-namespace:Diz.Core.serialization.xml_serializer;assembly=Diz.Core">
-  <Project AttachedRomFilename="Y:\Workspace\SNES Disassembly\Game\J.R.R. Tolkien's The Lord of the Rings - Volume 1 (USA).sfc" InternalRomGameName="THE LORD OF THE RINGS" InternalCheckSum="2666422545" CurrentViewOffset="44608">
-    <LogWriterSettings Format="%label:2%%code:40%; [%pc%|%bytes%|%ia%] %comment%" DataPerLine="8" Unlabeled="ShowInPoints" Structure="OneBankPerFile" NewLine="true" OutputExtraWhitespace="true" GenerateFullLine="false" IncludeUnusedLabels="false" PrintLabelSpecificComments="false" RomSizeOverride="-1" FileOrFolderOutPath="src\" OutputToString="false" ErrorFilename="errors.txt" />
+<ProjectXmlSerializer-Root xmlns:exs="https://extendedxmlserializer.github.io/v2" xmlns:ns1="clr-namespace:Diz.Core.model;assembly=Diz.Core" xmlns:ns2="clr-namespace:Diz.Core.model.snes;assembly=Diz.Core" xmlns:ns3="clr-namespace:System.Collections.ObjectModel;assembly=System.ObjectModel" xmlns:sys="https://extendedxmlserializer.github.io/system" xmlns:ns4="clr-namespace:System.Collections.Generic;assembly=System.Collections" xmlns:ns5="clr-namespace:Diz.Core.export;assembly=Diz.Core" SaveVersion="104" Watermark="DiztinGUIsh" Extra1="" Extra2="" xmlns="clr-namespace:Diz.Core.serialization.xml_serializer;assembly=Diz.Core">
+  <Project InternalRomGameName="THE LORD OF THE RINGS" InternalCheckSum="2666422545">
+    <LogWriterSettings Format="%label:2%%code:40%; [%pc%|%bytes%|%ia%] %comment%" DataPerLine="8" Unlabeled="ShowInPoints" Structure="OneBankPerFile" NewLine="true" OutputExtraWhitespace="true" GenerateFullLine="false" IncludeUnusedLabels="false" PrintLabelSpecificComments="false" GeneratePlusMinusLabels="true" RomSizeOverride="-1" FileOrFolderOutPath="src\" OutputToString="false" ErrorFilename="errors.txt" />
     <ProjectSettings exs:member="" BsnesUsageMapImportOnlyChangedUnmarked="true">
       <RomBytesOutputFormatSettings CompressGroupBlock="true" CompressUsingTable1="true" InsertCommentIntoOutputLinesEveryNBytes="16384" />
     </ProjectSettings>
@@ -1641,9 +1641,26 @@
         <sys:Item Key="8445036" Value="Reached at copyright screen" />
         <sys:Item Key="8445045" Value="Reached at copyright screen" />
         <sys:Item Key="8445056" Value="Reached at copyright screen" />
-        <sys:Item Key="8445064" Value="Reached at copyright screen" />
-        <sys:Item Key="8445113" Value="Reached at copyright screen" />
+        <sys:Item Key="8445064" Value="Run one actor's action script for this frame. $0E57,X = script bank byte ($00 = empty actor slot). Reached at copyright screen" />
+        <sys:Item Key="8445077" Value="$42 = current actor index (indexes the per-actor tables used below)" />
+        <sys:Item Key="8445085" Value="Actor's script-pointer bank byte, from $0E57,X, into $72" />
+        <sys:Item Key="8445090" Value="Actor's script-pointer low 16, from $0E2F,X, into $70 ($70/$72 = script cursor)" />
+        <sys:Item Key="8445095" Value="Read next actor-script command byte" />
+        <sys:Item Key="8445101" Value="Command $01 = end of this frame's script (yield until next frame)" />
+        <sys:Item Key="8445108" Value="Dispatch command via (byte times 2) index into Actor_Script_Cmd_Table ($80C3E7)" />
+        <sys:Item Key="8445111" Value="Process next command" />
+        <sys:Item Key="8445113" Value="Command $01 handler: reload X = actor index, then return. Reached at copyright screen" />
         <sys:Item Key="8445115" Value="Reached at copyright screen" />
+        <sys:Item Key="8445168" Value="$043F mode select: negative runs the overlap test below" />
+        <sys:Item Key="8445175" Value="Read target actor-type id from script into $32" />
+        <sys:Item Key="8445186" Value="Load this actor's ($42) bounding box (2-axis min/max) into $34/$36/$38/$3A" />
+        <sys:Item Key="8445209" Value="Scan every actor slot ($0E57,X, step 2, bound $042B)" />
+        <sys:Item Key="8445214" Value="Filter: skip unless actor type $114F,X matches $32" />
+        <sys:Item Key="8445221" Value="Skip self ($42)" />
+        <sys:Item Key="8445225" Value="Axis-aligned bounding-box overlap test (4 edge compares)" />
+        <sys:Item Key="8445253" Value="On overlap: OR collision bit (DATA8_809B53[$043D]) into hit actor flags $0F47,Y" />
+        <sys:Item Key="8445267" Value="Run hit response" />
+        <sys:Item Key="8445275" Value="$042B = actor-loop bound (actor count x2)" />
         <sys:Item Key="8445343" Value="Reached when killed all wolves, Pippin joins party" />
         <sys:Item Key="8445346" Value="Reached when killed all wolves, Pippin joins party" />
         <sys:Item Key="8445349" Value="Reached when killed all wolves, Pippin joins party" />
@@ -3444,6 +3461,15 @@
         </sys:Item>
         <sys:Item Key="8438441">
           <Value exs:type="ns1:Label" Name="Damage_Ally" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8438759">
+          <Value exs:type="ns1:Label" Name="Actor_Script_Cmd_Table" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8445064">
+          <Value exs:type="ns1:Label" Name="Run_Actor_Script" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8445168">
+          <Value exs:type="ns1:Label" Name="Find_Overlapping_Actor" Comment="" />
         </sys:Item>
         <sys:Item Key="8448686">
           <Value exs:type="ns1:Label" Name="Use_Horn_of_Boromir" Comment="" />
