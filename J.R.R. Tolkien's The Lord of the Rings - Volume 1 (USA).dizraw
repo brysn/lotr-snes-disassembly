@@ -1653,7 +1653,10 @@
         <sys:Item Key="8445115" Value="Reached at copyright screen" />
         <sys:Item Key="8445168" Value="$043F mode select: negative runs the overlap test below" />
         <sys:Item Key="8445175" Value="Read target actor-type id from script into $32" />
-        <sys:Item Key="8445186" Value="Load this actor's ($42) bounding box (2-axis min/max) into $34/$36/$38/$3A" />
+        <sys:Item Key="8445186" Value="Actor bounding box edges: $1087=left, $10AF=right (X); $1037=top, $105F=bottom (Y). Load left edge into $34" />
+        <sys:Item Key="8445191" Value="Right edge $10AF into $36" />
+        <sys:Item Key="8445196" Value="Top edge $1037 into $38" />
+        <sys:Item Key="8445201" Value="Bottom edge $105F into $3A" />
         <sys:Item Key="8445209" Value="Scan every actor slot ($0E57,X, step 2, bound $042B)" />
         <sys:Item Key="8445214" Value="Filter: skip unless actor type $114F,X matches $32" />
         <sys:Item Key="8445221" Value="Skip self ($42)" />
@@ -1777,9 +1780,9 @@
         <sys:Item Key="8445958" Value="Reached when collided with top boundary" />
         <sys:Item Key="8445976" Value="Reached when collided with bottom boundary" />
         <sys:Item Key="8446021" Value="Reached when collided with top boundary" />
-        <sys:Item Key="8446066" Value="Reached when moved left" />
+        <sys:Item Key="8446066" Value="Move left: tentatively decrement left edge ($1087). Reached when moved left" />
         <sys:Item Key="8446076" Value="Reached when moved left" />
-        <sys:Item Key="8446085" Value="Reached upon moving the camera horizontally" />
+        <sys:Item Key="8446085" Value="Move right: tentatively increment right edge ($10AF). Reached upon moving the camera horizontally" />
         <sys:Item Key="8446095" Value="Reached upon moving the camera horizontally" />
         <sys:Item Key="8446102" Value="Reached upon moving the camera horizontally" />
         <sys:Item Key="8446124" Value="Reached upon moving the camera horizontally" />
@@ -1792,9 +1795,9 @@
         <sys:Item Key="8446158" Value="Reached upon moving the camera horizontally" />
         <sys:Item Key="8446178" Value="Reached when collided with left boundary" />
         <sys:Item Key="8446190" Value="Reached upon moving the camera horizontally" />
-        <sys:Item Key="8446194" Value="Reached when moved up" />
+        <sys:Item Key="8446194" Value="Move up: tentatively decrement top edge ($1037). Reached when moved up" />
         <sys:Item Key="8446204" Value="Reached when moved up" />
-        <sys:Item Key="8446213" Value="Reached when moved down" />
+        <sys:Item Key="8446213" Value="Move down: tentatively increment bottom edge ($105F). Reached when moved down" />
         <sys:Item Key="8446223" Value="Reached when moved down" />
         <sys:Item Key="8446230" Value="Reached when moved down" />
         <sys:Item Key="8446248" Value="Reached when moved down" />
