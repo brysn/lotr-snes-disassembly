@@ -7,6 +7,7 @@
     </ProjectSettings>
     <Data RomMapMode="LoRom" RomSpeed="FastRom">
       <Comments>
+      <sys:Item Key="8423048" Value="Hardware NMI handler: acknowledge only (read RDNMI $4210), then RTI. Vblank work is done on the main thread by VBlank_Process ($808695), not here." />
         <sys:Item Key="8421376" Value="Reached upon initial loading" />
         <sys:Item Key="8421419" Value="Reached upon initial loading" />
         <sys:Item Key="8421452" Value="Reached at copyright screen" />
@@ -15,11 +16,11 @@
         <sys:Item Key="8421461" Value="Reached at copyright screen" />
         <sys:Item Key="8421464" Value="Reached at copyright screen" />
         <sys:Item Key="8421467" Value="Reached at copyright screen" />
-        <sys:Item Key="8421470" Value="Reached at copyright screen" />
-        <sys:Item Key="8421497" Value="Reached at copyright screen" />
-        <sys:Item Key="8421571" Value="Reached at copyright screen" />
+        <sys:Item Key="8421470" Value="Reached at copyright screen | Main game loop: 3-phase vblank-synced pipeline. Three $0403 barriers (#1 $808079, #2 $8080F1 via Wait_VBlank, #3 $8080C3). Light scenes trip only #2 (60fps); heavy scenes (e.g. combat) trip all three (~20fps)." />
+        <sys:Item Key="8421497" Value="Reached at copyright screen | Vblank barrier #1: spin until phase-0 vblank work is done ($0403 cleared by VBlank_Process). Passes through instantly in light scenes; blocks ~1 frame under heavy load." />
+        <sys:Item Key="8421571" Value="Reached at copyright screen | Vblank barrier #3: spin until phase-2 vblank work is done ($0403 cleared). Passes through instantly in light scenes; blocks ~1 frame under heavy load." />
         <sys:Item Key="8421607" Value="Reached at copyright screen" />
-        <sys:Item Key="8421614" Value="Reached at copyright screen" />
+        <sys:Item Key="8421614" Value="Reached at copyright screen | Wait_VBlank (barrier #2): set $0403 = vblank/DMA mode, then spin until VBlank_Process clears it. The barrier that blocks every frame for 60fps sync." />
         <sys:Item Key="8421617" Value="Reached at copyright screen" />
         <sys:Item Key="8421663" Value="Reached at copyright screen" />
         <sys:Item Key="8421684" Value="Reached at copyright screen" />
@@ -139,7 +140,7 @@
         <sys:Item Key="8422925" Value="Reached upon initial loading" />
         <sys:Item Key="8422956" Value="Reached at copyright screen" />
         <sys:Item Key="8423057" Value="Reached at copyright screen" />
-        <sys:Item Key="8423061" Value="Reached at copyright screen" />
+        <sys:Item Key="8423061" Value="Reached at copyright screen | VBlank_Process: dispatch on the $0403 vblank-mode index via PTR16_8086D0, perform that mode's graphics/DMA, then STZ $0403 to release the waiting main-loop barrier." />
         <sys:Item Key="8423143" Value="Reached at copyright screen" />
         <sys:Item Key="8423162" Value="Reached at copyright screen" />
         <sys:Item Key="8423181" Value="Reached at copyright screen" />
@@ -3352,6 +3353,21 @@
         <sys:Item Key="8552744" Value="Corrupting 828128 to 8281C0 resulted in no sound." />
       </Comments>
       <Labels>
+        <sys:Item Key="8421470">
+          <Value exs:type="ns1:Label" Name="Main_Loop" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8421607">
+          <Value exs:type="ns1:Label" Name="Do_VBlank_Now" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8421614">
+          <Value exs:type="ns1:Label" Name="Wait_VBlank" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8423048">
+          <Value exs:type="ns1:Label" Name="NMI_Handler" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8423061">
+          <Value exs:type="ns1:Label" Name="VBlank_Process" Comment="" />
+        </sys:Item>
         <sys:Item Key="8421382">
           <Value exs:type="ns1:Label" Name="EMPTY_808006" Comment="" />
         </sys:Item>
