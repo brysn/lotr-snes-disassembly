@@ -7,6 +7,10 @@
     </ProjectSettings>
     <Data RomMapMode="LoRom" RomSpeed="FastRom">
       <Comments>
+      <sys:Item Key="8443054" Value="cmd $2D handler: advance both sprite layers' animation one frame for the current actor ($42). Calls Anim_Layer_A then Anim_Layer_B." />
+      <sys:Item Key="8443203" Value="Per-actor sprite-animation bytecode interpreter. $74/$76 = script cursor, $78 = pose-hold frame countdown; while &gt;0 hold the pose, at 0 read next opcode via Anim_Opcode_Table. $78 saved per-actor to $1587,Y (layer A) / $169F,Y (layer B)." />
+      <sys:Item Key="8444263" Value="Animation opcode $0F 'hold pose N frames': read N from script into $78, then PLA/RTS to end this frame's animation pass. N is the per-pose display duration." />
+      <sys:Item Key="8444948" Value="Animation opcode dispatch table (opcode byte x2). Entry $0F = Anim_Op_HoldPose; $03 = jump; etc." />
         <sys:Item Key="8421376" Value="Reached upon initial loading" />
         <sys:Item Key="8421419" Value="Reached upon initial loading" />
         <sys:Item Key="8421452" Value="Reached at copyright screen" />
@@ -1511,9 +1515,9 @@
         <sys:Item Key="8442960" Value="Reached at copyright screen" />
         <sys:Item Key="8443011" Value="Reached at copyright screen" />
         <sys:Item Key="8443038" Value="Reached at Interplay logo" />
-        <sys:Item Key="8443066" Value="Reached at copyright screen" />
+        <sys:Item Key="8443066" Value="Reached at copyright screen | Animation layer A: load cursor/timer from $155F,Y / $1587,Y, run Anim_Run_Script, store back." />
         <sys:Item Key="8443132" Value="Reached at copyright screen" />
-        <sys:Item Key="8443133" Value="Reached at copyright screen" />
+        <sys:Item Key="8443133" Value="Reached at copyright screen | Animation layer B: load cursor/timer from $1677,Y / $169F,Y, run Anim_Run_Script, store back." />
         <sys:Item Key="8443143" Value="Reached while moving around the Shire. Talked to NPCs, hit boundaries, observed NPCs moving" />
         <sys:Item Key="8443145" Value="Reached while moving around the Shire. Talked to NPCs, hit boundaries, observed NPCs moving" />
         <sys:Item Key="8443147" Value="Reached while moving around the Shire. Talked to NPCs, hit boundaries, observed NPCs moving" />
@@ -3375,6 +3379,24 @@
         <sys:Item Key="8552744" Value="Corrupting 828128 to 8281C0 resulted in no sound." />
       </Comments>
       <Labels>
+        <sys:Item Key="8443054">
+          <Value exs:type="ns1:Label" Name="Update_Actor_Anim" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8443066">
+          <Value exs:type="ns1:Label" Name="Anim_Layer_A" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8443133">
+          <Value exs:type="ns1:Label" Name="Anim_Layer_B" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8443203">
+          <Value exs:type="ns1:Label" Name="Anim_Run_Script" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8444263">
+          <Value exs:type="ns1:Label" Name="Anim_Op_HoldPose" Comment="" />
+        </sys:Item>
+        <sys:Item Key="8444948">
+          <Value exs:type="ns1:Label" Name="Anim_Opcode_Table" Comment="" />
+        </sys:Item>
         <sys:Item Key="8421382">
           <Value exs:type="ns1:Label" Name="EMPTY_808006" Comment="" />
         </sys:Item>
